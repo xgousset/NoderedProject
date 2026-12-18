@@ -1,0 +1,14 @@
+{
+  "name": "nodered-lab-devices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulated devices for the Node-RED codelab: MQTT sensors, an HTTP weather station, heaters that obey commands.",
+  "type": "module",
+  "main": "devices.js",
+  "scripts": {
+    "start": "node devices.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.16.1"
+  }
+}

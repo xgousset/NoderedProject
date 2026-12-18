@@ -1,0 +1,12 @@
+{
+  "name": "nodered-sensor-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node simulate.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.16.1"
+  }
+}

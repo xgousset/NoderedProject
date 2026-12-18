@@ -1,0 +1,53 @@
+[
+  {
+    "device_id": "sensor-01",
+    "protocol": "mqtt",
+    "sensors": ["temperature", "humidity", "co2"],
+    "intervalMs": 5000
+  },
+  {
+    "device_id": "sensor-02",
+    "protocol": "http",
+    "sensors": ["temperature", "humidity", "co2"],
+    "useCarbonAlias": true,
+    "intervalMs": 5000
+  },
+  {
+    "device_id": "sensor-lab-main",
+    "protocol": "mqtt",
+    "sensors": ["temperature", "humidity", "co2"],
+    "intervalMs": 7000
+  },
+  {
+    "device_id": "sensor-temp-hum",
+    "protocol": "mqtt",
+    "sensors": ["temperature", "humidity"],
+    "intervalMs": 6000
+  },
+  {
+    "device_id": "sensor-air-quality",
+    "protocol": "http",
+    "sensors": ["temperature", "co2"],
+    "intervalMs": 6000
+  },
+  {
+    "device_id": "sensor-temp-only",
+    "protocol": "mqtt",
+    "sensors": ["temperature"],
+    "intervalMs": 8000
+  },
+  {
+    "device_id": "sensor-co2-only",
+    "protocol": "http",
+    "sensors": ["co2"],
+    "sendNullForMissing": true,
+    "intervalMs": 8000
+  },
+  {
+    "device_id": "sensor-hum-only",
+    "protocol": "mqtt",
+    "sensors": ["humidity"],
+    "sendNullForMissing": true,
+    "intervalMs": 9000
+  }
+]

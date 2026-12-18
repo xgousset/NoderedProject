@@ -1,0 +1,68 @@
+# Node-RED codelab: an MQTT broker, Node-RED and InfluxDB.
+#   docker compose up -d        start
+#   docker compose ps           check that the three services are running
+#   docker compose down         stop (add -v to delete the data and the flows)
+#
+# Node-RED editor: http://localhost:1880
+
+name: nodered-lab
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  nodered:
+    image: nodered/node-red:4.1
+    ports:
+      - "1880:1880"
+    environment:
+      TZ: Europe/Paris
+    volumes:
+      - nodered-data:/data          # flows, settings and installed nodes survive restarts
+    depends_on: [mosquitto, influxdb]
+    restart: unless-stopped
+
+  influxdb:
+    image: influxdb:1.12
+    ports:
+      - "8086:8086"
+    environment:
+      INFLUXDB_DB: lab                       # database created on first start
+      INFLUXDB_HTTP_LOG_ENABLED: "false"
+      INFLUXDB_REPORTING_DISABLED: "true"
+    volumes:
+      - influx-data:/var/lib/influxdb
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: nodered
+      POSTGRES_PASSWORD: nodered
+      POSTGRES_DB: nodered
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  simulator:
+    build: ./simulator
+    environment:
+      MQTT_URL: mqtt://mosquitto:1883
+      HTTP_URL: http://nodered:1880/api/sensors/data
+      DEVICES_CONFIG: /app/devices.config.json
+    volumes:
+      - ./simulator/devices.config.json:/app/devices.config.json:ro
+    depends_on: [mosquitto, nodered]
+    restart: unless-stopped
+
+volumes:
+  nodered-data:
+  influx-data:
+  postgres-data:
